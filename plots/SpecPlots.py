@@ -40,12 +40,17 @@ def PlotSpectra(ddict, fontsize=15, labelsize=12,
     ax1.set_ylabel('Flux ($10^{-17}$ $\mathrm{erg/s/cm^{-2}/\AA}$)', fontsize=fontsize)
 
     fig.tight_layout()
-    if showplot:
-        plt.show()
 
     if savefig:
         odir=os.path.dirname(plotfile)
         os.makedirs(odir, exist_ok=True)
         fig.savefig(plotfile, bbox_inches='tight')
 
+    
+    if showplot:
+        plt.show()
+    else:
+        plt.close()
+
+    
     
