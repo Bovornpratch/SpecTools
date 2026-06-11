@@ -19,7 +19,7 @@ class IngestSpecPhot:
                  spec_functype='ivar', spec_skycol=None, spec_maskcol=None,
                  spec_fluxscale=1, spec_wmin=3500, spec_wmax=11000,
                  spec_smooth_func='gauss', spec_smooth_width=5, spec_linemask=None,
-                 spec_sn_center=[4800, 7000, 9000], spec_sn_width=750,
+                 spec_sn_center=[4800, 7000, 9000], spec_sn_width=1000,
                  phot_tab=None, phot_bandcol='band', phot_wavecol='wave', 
                  phot_magcol = 'mag_val', phot_unccol='mag_unc', ):
 
@@ -164,8 +164,9 @@ class IngestSpecPhot:
             farr=itab['flux'][wslice]
             narr=itab['noise'][wslice]
 
-            sig=np.nanmean(farr)
-            rms=np.sqrt(np.nanmean(narr*narr))
+            # need to do sigma clip
+            sig=np.median(farr)
+            rms=np.sqrt(np.nanmedian(narr*narr))
             sig_list.append(sig)
             rms_list.append(rms)
 
